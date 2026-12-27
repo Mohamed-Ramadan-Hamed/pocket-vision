@@ -7,10 +7,12 @@ class Settings(BaseSettings):
     APP_NAME: str
     APP_VERSION: str
 
-    MAX_FILE_SIZE_MB: int
+    MAX_IMAGE_SIZE_MB: int
+    IMAGE_ALLOWED_TYPES: list
 
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
+    
 
 def get_settings():
     return Settings()  #type: ignore
