@@ -10,11 +10,11 @@ vision_router = APIRouter(
     tags=["api_v1", "vision"]
 )
 
-@vision_router.post("/upload/{image_id}")
-async def upload_image(image_id: str, image: UploadFile):
+@vision_router.post("/upload/")
+async def upload_image(image: UploadFile):
     image_controller = ImageController()
 
-    is_valid, response_signal = image_controller.validate_image(file=image)
+    is_valid, response_signal, image_id = await image_controller.save_image(file=image)
 
     if not is_valid:
         return JSONResponse(
@@ -23,6 +23,8 @@ async def upload_image(image_id: str, image: UploadFile):
                 "message": response_signal.value
             }
         )
+
+    
 
     return JSONResponse(
         status_code=status.HTTP_200_OK,
